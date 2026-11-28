@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version for the release (e.g. 2.5.6) – do not include the v prefix'
+        description: 'Version for the release (e.g. 2.5.7) – do not include the v prefix'
         required: true
         type: string
 
@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-22.04
+          - os: ubuntu-24.04
             target: linux
           - os: windows-latest
             target: windows
@@ -46,22 +46,23 @@ jobs:
           cache: 'npm'
           cache-dependency-path: ${{ env.APP_DIR }}/package-lock.json
 
-      - name: Install Linux deps (Tauri v1)
+      - name: Install Linux deps (Tauri v2)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
             pkg-config \
             libgtk-3-dev \
-            libwebkit2gtk-4.0-dev \
+            libwebkit2gtk-4.1-dev \
             build-essential \
+            curl \
+            wget \
+            file \
             libssl-dev \
             libayatana-appindicator3-dev \
             librsvg2-dev \
             patchelf \
-            libsoup2.4-dev \
-            libglib2.0-dev \
-            libjavascriptcoregtk-4.0-dev \
+            libxdo-dev \
             rpm
 
       - uses: dtolnay/rust-toolchain@stable

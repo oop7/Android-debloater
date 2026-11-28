@@ -1,6 +1,6 @@
 [package]
 name = "android-debloater-rs"
-version = "2.5.6"
+version = "2.5.7"
 description = "Android Debloater rewritten with Tauri"
 authors = ["You"]
 license = "GPL-3.0"
@@ -8,10 +8,12 @@ repository = ""
 edition = "2021"
 
 [build-dependencies]
-tauri-build = { version = "1", features = [] }
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "1", features = [ "dialog-open", "shell-open"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 reqwest = { version = "0.11", features = ["blocking"] }

@@ -5,6 +5,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::{SystemTime, UNIX_EPOCH};
+use tauri::{path::BaseDirectory, Manager};
 
 #[cfg(windows)]
 const ADB_FILENAME: &str = "adb.exe";
@@ -15,16 +16,17 @@ fn resolve_adb_path(app: &tauri::AppHandle) -> Result<String, String> {
   let mut tried: Vec<PathBuf> = Vec::new();
 
   // 1) Bundled resource (portable across installers)
-  if let Some(p) = app
-    .path_resolver()
-    .resolve_resource(format!("platform-tools/{}", ADB_FILENAME))
-  {
-    if p.exists() {
-      return Ok(p.to_string_lossy().to_string());
-    } else {
-      tried.push(p);
-    }
+  let resource_path = app
+    .path()
+    .resolve(
+      format!("platform-tools/{}", ADB_FILENAME),
+      BaseDirectory::Resource,
+    )
+    .map_err(|e| format!("Failed to resolve bundled ADB resource path: {}", e))?;
+  if resource_path.exists() {
+    return Ok(resource_path.to_string_lossy().to_string());
   }
+  tried.push(resource_path);
 
   // 2) Next to exe: resources/platform-tools
   if let Ok(exe) = std::env::current_exe() {
@@ -512,6 +514,8 @@ fn restore_from_backup(app: tauri::AppHandle, dir: String) -> Result<String, Str
 
 fn main() {
   tauri::Builder::default()
+    .plugin(tauri_plugin_dialog::init())
+    .plugin(tauri_plugin_shell::init())
     .invoke_handler(tauri::generate_handler![
       list_devices,
       list_packages,

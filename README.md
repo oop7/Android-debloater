@@ -94,7 +94,7 @@ npm run tauri:build
 
 ### Linux Dependencies
 ```bash
-sudo apt-get install libgtk-3-dev libwebkit2gtk-4.0-dev libayatana-appindicator3-dev librsvg2-dev libsoup2.4-dev libglib2.0-dev libjavascriptcoregtk-4.0-dev
+sudo apt-get install pkg-config libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
 ```
 
 ## Project Structure

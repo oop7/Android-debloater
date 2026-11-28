@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { open } from '@tauri-apps/api/shell';
-import { open as openDialog } from '@tauri-apps/api/dialog';
+import { open } from '@tauri-apps/plugin-shell';
+import { open as openDialog } from '@tauri-apps/plugin-dialog';
 import { api } from './api';
 import type { DeviceInfo, BackupEntry, PackageInfo } from './types';
 import { getFriendlyName } from './appNames';
@@ -12,7 +12,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [status, setStatus] = useState('');
-  const [version] = useState('2.5.6');
+  const [version] = useState('2.5.7');
   const [updateMsg, setUpdateMsg] = useState('');
   const [restoring, setRestoring] = useState(false);
   const [showRestore, setShowRestore] = useState(false);
@@ -282,9 +282,9 @@ export default function App() {
         onSelect={doRestore}
         onPickFolder={async () => {
           const dir = await openDialog({ directory: true, multiple: false, title: 'Select backup folder (contains .apk files)' });
-          if (dir) {
+          if (typeof dir === 'string') {
             setShowRestore(false);
-            const result = await api.restoreFromDir(dir as string);
+            const result = await api.restoreFromDir(dir);
             setStatus(prev => `${prev}\n${result}`);
           }
         }}
